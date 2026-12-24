@@ -5,4 +5,4 @@
 - **pfSense logs not showing as alerts**: events arrived in archives but matched no rule. Added a parent rule for the pfSense source plus rules for filterlog and blocks.
 - **Juice Shop requests hit an Apache page**: the IP used belonged to another VM. Confirm each VM's IP before testing.
 - **TheHive UI down**: Cassandra crash loop from damaged commit-log segments. Moved the damaged files aside (not deleted), restarted, then Cassandra started cleanly.
-- **MinIO container crash**: `'minio' is not a minio sub-command`, likely an extra `minio` in the compose `command:`; under investigation.
+- **Wazuh dashboard "server is not ready yet"**: root disk full (99.5%), so the indexer could not start. Cause: 15 GB of vulnerability-detector temp files. See [log-retention.md](log-retention.md).
